@@ -110,7 +110,7 @@ class AdminBarVisibility {
 				continue;
 			}
 
-			$label = wp_strip_all_tags( $node->title );
+			$label = \Unstoppable\WhiteLabel\Core\Labels::clean( $node->title );
 
 			// Skip empty labels.
 			if ( empty( trim( $label ) ) ) {

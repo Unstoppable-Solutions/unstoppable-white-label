@@ -8,6 +8,23 @@ page. This file follows the format described at https://keepachangelog.com.
 
 Nothing yet. See `ROADMAP.md` for what's planned.
 
+## [1.2.30]
+
+### Fixed
+- Menu and admin bar names in the Visibility settings included WordPress's
+  notification counts and the screen-reader text nested inside them, so items
+  listed as "Comments 00 Comments in moderation" and "Yoast SEO 11
+  notification". Both lists flattened the raw title with
+  `wp_strip_all_tags()`, which pulls the count badge into the name; the old
+  `\s*\d+\s*$` cleanup only caught trailing digits, and the digits are in the
+  middle. Count and screen-reader spans are now stripped before flattening,
+  by the new `Core\Labels::clean()` shared by both lists.
+
+### Changed
+- Plugin directory screenshots retaken on a clean WordPress 7.2 install at a
+  viewport narrow enough to stay readable once WordPress.org scales them to
+  the listing width.
+
 ## [1.2.29]
 
 ### Fixed

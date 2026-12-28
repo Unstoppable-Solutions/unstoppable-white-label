@@ -209,10 +209,13 @@ class MenuVisibility {
 				continue;
 			}
 
-			$slug = $item[2];
-			// Clean up the label (remove HTML and counts).
-			$label = wp_strip_all_tags( $item[0] );
-			$label = preg_replace( '/\s*\d+\s*$/', '', $label ); // Remove trailing numbers.
+			$slug  = $item[2];
+			$label = \Unstoppable\WhiteLabel\Core\Labels::clean( $item[0] );
+
+			// A menu whose title was nothing but a badge has no usable name.
+			if ( '' === $label ) {
+				continue;
+			}
 
 			$menus[ $slug ] = $label;
 		}

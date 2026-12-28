@@ -4,7 +4,7 @@ Donate link: https://unstoppablesolutions.app/donate
 Tags: white label, branding, admin, login, customize
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.2.29
+Stable tag: 1.2.30
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -138,6 +138,10 @@ No. This plugin only makes visual changes. Hidden items are still accessible via
 6. Tools – import, export, and reset settings
 
 == Changelog ==
+
+= 1.2.30 =
+* Fixed: Menu and admin bar names in the Visibility settings no longer include WordPress's notification counts. Items appeared as "Comments 00 Comments in moderation" and "Yoast SEO 11 notification" instead of "Comments" and "Yoast SEO".
+* Changed: Plugin directory screenshots retaken at a size that stays readable on the listing.
 
 = 1.2.29 =
 * Fixed: Setting a replacement admin bar logo now removes the WordPress logo automatically. Previously these were two separate checkboxes, so uploading a logo without also ticking "Remove the WordPress logo" left both showing side by side.
