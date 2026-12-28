@@ -113,8 +113,11 @@ class AjaxController {
 			return;
 		}
 
-		// Get settings - sanitize the JSON string first, then decode and sanitize the array.
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified in verify_request().
+		// Raw JSON in, sanitized array out: json_decode() below turns this into
+		// an array, and sanitize_settings() sanitizes every value before any of
+		// it is stored. phpcs cannot follow a value across json_decode(), so it
+		// reads the raw read as unsanitized and flags it.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Nonce verified in verify_request(); value sanitized by sanitize_settings() after decode.
 		$raw_settings = isset( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
 
 		if ( is_string( $raw_settings ) ) {

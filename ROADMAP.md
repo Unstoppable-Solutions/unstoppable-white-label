@@ -59,9 +59,10 @@ default theme (Ipsum), form styling in Global Styles and PHP 8.6 support. The
 field still reads `7.1`, so the listing is a major version behind. Needs a
 real pass against 7.2 first, with attention to the login page and the admin
 colour scheme under the new default theme.
+Tested against 7.2 by the plugin owner on 28 Dec 2026.
 *Benefit:* The listing stops warning users that the plugin is untested on
-their WordPress version.
-Priority: High · Complexity: Small · Milestone: 1.2.30 · **Status: Planned** · Source: Code Review
+their WordPress version, and CI goes green again.
+Priority: High · Complexity: Small · Milestone: 1.2.29 · **Status: Completed** · Source: Code Review
 
 ### 1.6 Minimum WordPress version is declared inconsistently
 The plugin header and `readme.txt` both say `Requires at least: 6.0`, but the
@@ -198,8 +199,8 @@ Priority: Medium · Complexity: Medium · Milestone: TBD · **Status: Proposed**
 
 - Bump `Tested up to` as WordPress ships each release. It takes a
   `major.minor` value, so a patch release on a branch already recorded needs
-  no change — but a new major does. Currently `7.1`; 7.2 shipped 8 Dec 2026
-  and is pending a compatibility pass (see 1.5b).
+  no change — but a new major does, and Plugin Check errors until it is
+  bumped. Currently `7.2`.
 - A published release waits in the WordPress.org cooldown, up to 24 hours,
   before it reaches the update API. See `CLAUDE.md`.
 - Keep `.wordpress-org/` in step with `readme.txt`. The six screenshots,

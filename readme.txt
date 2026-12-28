@@ -3,7 +3,7 @@ Contributors: paramedic192
 Donate link: https://unstoppablesolutions.app/donate
 Tags: white label, branding, admin, login, customize
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.2.29
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -142,6 +142,7 @@ No. This plugin only makes visual changes. Hidden items are still accessible via
 = 1.2.29 =
 * Fixed: Setting a replacement admin bar logo now removes the WordPress logo automatically. Previously these were two separate checkboxes, so uploading a logo without also ticking "Remove the WordPress logo" left both showing side by side.
 * Added: Preview Session length is now configurable in General settings, between 1 and 120 minutes. It was fixed at 10.
+* Changed: Tested up to WordPress 7.2.
 
 = 1.2.28 =
 * Fixed: A template variable in the Visibility settings was missing the plugin's `uswl_` prefix, which WordPress.org's Plugin Check flags.

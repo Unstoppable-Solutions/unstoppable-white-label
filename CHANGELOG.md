@@ -29,6 +29,14 @@ Nothing yet. See `ROADMAP.md` for what's planned.
   `.distignore` was written, so every release since 1.2.27 has bundled it into
   the download.
 
+- Tested up to WordPress 7.2 "Vince". Plugin Check errors once the field
+  trails the current release, so a WordPress major turns CI red until it is
+  bumped.
+- Extended the phpcs:ignore on the settings-import read in `AjaxController`
+  to cover `ValidatedSanitizedInput.InputNotSanitized`. The value is
+  sanitized by `sanitize_settings()` after `json_decode()`, which phpcs
+  cannot follow, so it was reported as a warning on every scan.
+
 ### Notes
 - Documented the WordPress.org release cooldown and automated security review
   in `CLAUDE.md`. A release is held up to 24 hours before reaching the update

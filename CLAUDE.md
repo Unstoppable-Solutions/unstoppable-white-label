@@ -66,8 +66,12 @@ Namespaced PSR-4 classes under src/.
   so the header carries `Requires at least` and `Requires PHP` but no
   `Tested up to`. It takes a `major.minor` value only — Plugin Check errors on
   a patch version like `7.1.3` ("should only include major versions"), so a
-  patch release on a branch already recorded needs no bump. Verified through
-  7.1.4 (Nov 2026); the field reads `7.1`.
+  patch release on a branch already recorded needs no bump — but a new MAJOR
+  does. Plugin Check ERRORS once the field trails the current release
+  ("Tested up to: 7.1 < 7.2 ... we require plugins to be compatible and
+  documented as tested up to the most recent version"), so a WordPress major
+  turns CI red until this is bumped. Verified through 7.2 "Vince" (Dec 2026);
+  the field reads `7.2`.
 - **Plugin Check CI config** (`.github/workflows/plugin-check.yml`) is standard across the org: `exclude-checks: late_escaping` + `exclude-files` lists the GitHub-only files (`.github`, `.distignore`, `.gitignore`, `.gitattributes`, `README.md`, `CLAUDE.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`).
 - **`.distignore`** keeps GitHub-only files out of the WP.org zip (CI, docs, this file).
 - **Prefer `phpcs:ignore` + inline rationale** over removing the ignored check from CI entirely — a specific ignore documents the decision at the call site; a check removal silently covers future code too.
