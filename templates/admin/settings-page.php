@@ -36,6 +36,9 @@ if ( isset( $_POST['uswl_save_settings'] ) ) {
 				? array_map( 'absint', wp_unslash( $_POST['general']['admin_ids'] ) ) 
 				: array(),
 			'delete_on_uninstall' => isset( $_POST['general']['delete_on_uninstall'] ) ? 1 : 0,
+			'preview_duration'    => isset( $_POST['general']['preview_duration'] )
+				? min( 120, max( 1, absint( wp_unslash( $_POST['general']['preview_duration'] ) ) ) )
+				: 10,
 		);
 		
 		// Login.
@@ -165,7 +168,16 @@ if ( isset( $_POST['uswl_save_settings'] ) ) {
 	<div class="uswl-preview-box" style="background: #f0f6fc; border: 1px solid #72aee6; border-left: 4px solid #72aee6; padding: 12px 15px; margin: 15px 0; display: flex; align-items: center; justify-content: space-between;">
 		<div>
 			<strong><?php esc_html_e( 'Preview Mode', 'unstoppable-white-label' ); ?></strong>
-			<span style="color: #50575e; margin-left: 10px;"><?php esc_html_e( 'See what your clients will see (10 min session).', 'unstoppable-white-label' ); ?></span>
+			<span style="color: #50575e; margin-left: 10px;">
+				<?php
+				$uswl_preview_minutes = $uswl_capabilities ? $uswl_capabilities->get_preview_duration() : 10;
+				printf(
+					/* translators: %d: preview session length in minutes. */
+					esc_html( _n( 'See what your clients will see (%d min session).', 'See what your clients will see (%d min session).', $uswl_preview_minutes, 'unstoppable-white-label' ) ),
+					absint( $uswl_preview_minutes )
+				);
+				?>
+			</span>
 		</div>
 		<button type="button" class="button button-primary" id="uswl-enable-preview">
 			<?php esc_html_e( 'Enter Preview Mode', 'unstoppable-white-label' ); ?>

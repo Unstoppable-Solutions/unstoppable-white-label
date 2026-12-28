@@ -38,6 +38,6 @@ jobs:
             CLAUDE.md
             SECURITY.md
             CONTRIBUTING.md
-            CHANGELOG.md
+            CHANGELOG.md,ROADMAP.md
           include-experimental: true
 

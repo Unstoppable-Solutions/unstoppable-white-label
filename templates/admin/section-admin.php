@@ -49,6 +49,11 @@ $uswl_admin = $settings['admin'] ?? array();
 						   <?php checked( ! empty( $uswl_admin['hide_wp_logo'] ) ); ?>>
 					<?php esc_html_e( 'Remove the WordPress logo from the admin bar', 'unstoppable-white-label' ); ?>
 				</label>
+				<?php if ( ! empty( $uswl_admin['custom_logo_url'] ) ) : ?>
+					<p class="description">
+						<?php esc_html_e( 'A replacement logo is set, so the WordPress logo is already removed whether or not this is ticked.', 'unstoppable-white-label' ); ?>
+					</p>
+				<?php endif; ?>
 			</td>
 		</tr>
 

@@ -30,6 +30,23 @@ Releases are deployed to WordPress.org SVN automatically by GitHub Actions. The 
 4. On GitHub, create a new **Release** tagged `vX.Y.Z` (semver) with the changelog in the body.
 5. The `deploy-to-wporg.yml` workflow fires and pushes the release to WP.org SVN.
 
+## WordPress.org release gate ("Protect the Shire")
+
+A published Release does not reach users immediately. Since June 2026 every
+plugin release sits in a cooldown — currently up to 24 hours — before
+WordPress.org distributes it through the update API, and since September 2026
+each release also goes through an automated security review that can block a
+release outright.
+
+So after the deploy workflow succeeds: SVN has the new version, the directory
+page updates, but one-click and auto-updates lag behind. A release that looks
+"stuck" for a few hours is normal and is not a failed deploy. Only investigate
+if it is still undistributed after ~24 hours, or if WordPress.org emails about
+the security review.
+
+Directory assets (`.wordpress-org/` → SVN `assets/`) are not versioned and are
+not subject to the cooldown, so screenshots and banners appear promptly.
+
 ## CI
 
 Every push and PR runs the official WordPress Plugin Check against the codebase (`.github/workflows/plugin-check.yml`). CI must pass before merging. The deploy workflow (`.github/workflows/deploy-to-wporg.yml`) only fires on published Releases.

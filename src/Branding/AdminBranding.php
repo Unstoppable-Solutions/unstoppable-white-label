@@ -137,8 +137,31 @@ class AdminBranding {
 	 */
 	public function modify_admin_bar( $wp_admin_bar ) {
 		// These apply to EVERYONE (including White Label Administrators).
-		// Remove WordPress logo if enabled.
-		if ( $this->settings->get( 'admin.hide_wp_logo', false ) ) {
+		$uswl_custom_logo  = $this->settings->get( 'admin.custom_logo_url', '' );
+		$uswl_hide_wp_logo = (bool) $this->settings->get( 'admin.hide_wp_logo', false );
+
+		// A replacement logo implies removing the WordPress one. These were two
+		// independent checkboxes, so anyone who uploaded a logo but did not also
+		// tick "Remove the WordPress logo" ended up with both logos side by
+		// side — which is not what a field labelled "Replace Logo" promises.
+		if ( ! $uswl_hide_wp_logo && '' !== $uswl_custom_logo ) {
+			$uswl_hide_wp_logo = true;
+		}
+
+		/**
+		 * Filters whether the WordPress logo is removed from the admin bar.
+		 *
+		 * True whenever the setting is on OR a replacement logo is set. Return
+		 * false to keep the WordPress logo alongside a custom one.
+		 *
+		 * @since 1.2.29
+		 *
+		 * @param bool   $hide_wp_logo    Whether to remove the WordPress logo.
+		 * @param string $custom_logo_url The configured replacement logo URL, or ''.
+		 */
+		$uswl_hide_wp_logo = (bool) apply_filters( 'uswl_hide_wp_logo', $uswl_hide_wp_logo, $uswl_custom_logo );
+
+		if ( $uswl_hide_wp_logo ) {
 			$wp_admin_bar->remove_node( 'wp-logo' );
 			$wp_admin_bar->remove_node( 'about' );
 			$wp_admin_bar->remove_node( 'wporg' );

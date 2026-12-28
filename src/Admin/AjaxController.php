@@ -371,6 +371,10 @@ class AjaxController {
 			$sanitized['general']['enabled'] = ! empty( $raw['general']['enabled'] );
 			$sanitized['general']['delete_on_uninstall'] = ! empty( $raw['general']['delete_on_uninstall'] );
 
+			if ( isset( $raw['general']['preview_duration'] ) ) {
+				$sanitized['general']['preview_duration'] = min( 120, max( 1, absint( $raw['general']['preview_duration'] ) ) );
+			}
+
 			if ( isset( $raw['general']['admin_ids'] ) && is_array( $raw['general']['admin_ids'] ) ) {
 				$sanitized['general']['admin_ids'] = array_map( 'absint', $raw['general']['admin_ids'] );
 			}
@@ -460,8 +464,13 @@ class AjaxController {
 
 		if ( 'enable' === $action ) {
 			$capabilities->enable_preview_mode();
+			$uswl_minutes = $capabilities->get_preview_duration();
 			wp_send_json_success( array(
-				'message' => __( 'Preview mode enabled for 10 minutes.', 'unstoppable-white-label' ),
+				'message' => sprintf(
+					/* translators: %d: preview session length in minutes. */
+					_n( 'Preview mode enabled for %d minute.', 'Preview mode enabled for %d minutes.', $uswl_minutes, 'unstoppable-white-label' ),
+					$uswl_minutes
+				),
 				'reload'  => true,
 			) );
 		} else {

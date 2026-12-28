@@ -33,6 +33,7 @@ class Defaults {
 				'enabled'             => false,
 				'admin_ids'           => array(),
 				'delete_on_uninstall' => false,
+				'preview_duration'    => 10,
 			),
 			'login'   => array(
 				'logo_id'                 => 0,

@@ -53,6 +53,16 @@ flags unprefixed globals in templates.
 *Benefit:* Closes a WordPress.org compliance gap before a reviewer finds it.
 Priority: Medium · Complexity: Small · Milestone: 1.2.28 · **Status: Completed** · Source: Code Review
 
+### 1.5b Bump `Tested up to` to 7.2
+WordPress 7.2 "Vince" shipped on 8 December 2026 — a major release with a new
+default theme (Ipsum), form styling in Global Styles and PHP 8.6 support. The
+field still reads `7.1`, so the listing is a major version behind. Needs a
+real pass against 7.2 first, with attention to the login page and the admin
+colour scheme under the new default theme.
+*Benefit:* The listing stops warning users that the plugin is untested on
+their WordPress version.
+Priority: High · Complexity: Small · Milestone: 1.2.30 · **Status: Planned** · Source: Code Review
+
 ### 1.6 Minimum WordPress version is declared inconsistently
 The plugin header and `readme.txt` both say `Requires at least: 6.0`, but the
 runtime check is more permissive: `USWL_MIN_WP_VERSION` is `5.8`, and
@@ -102,7 +112,7 @@ gets both logos side by side, even though the field is labelled
 own".
 *Benefit:* The setting does what its label promises; one less way to ship a
 half-configured client site.
-Priority: High · Complexity: Small · Milestone: 1.3.0 · **Status: Proposed** · Source: Previous Discussion
+Priority: High · Complexity: Small · Milestone: 1.2.29 · **Status: Completed** · Source: Previous Discussion
 
 ### 2.2 Warn before hiding a menu that leads somewhere important
 Even with 1.3 in place, hiding Settings or Plugins can strand a
@@ -115,7 +125,7 @@ Priority: Medium · Complexity: Medium · Milestone: 1.3.0 · **Status: Proposed
 The preview session is hard-coded to 10 minutes in
 `Capabilities::enable_preview_mode()`. Longer reviews require re-entering it.
 *Benefit:* Fits how agencies actually review a build.
-Priority: Low · Complexity: Small · Milestone: 1.3.0 · **Status: Proposed** · Source: New Suggestion
+Priority: Low · Complexity: Small · Milestone: 1.2.29 · **Status: Completed** · Source: New Suggestion
 
 ### 2.4 Settings search
 Six sections and a growing number of fields; finding one toggle means
@@ -188,7 +198,10 @@ Priority: Medium · Complexity: Medium · Milestone: TBD · **Status: Proposed**
 
 - Bump `Tested up to` as WordPress ships each release. It takes a
   `major.minor` value, so a patch release on a branch already recorded needs
-  no change (verified through 7.1.4; the field reads `7.1`).
+  no change — but a new major does. Currently `7.1`; 7.2 shipped 8 Dec 2026
+  and is pending a compatibility pass (see 1.5b).
+- A published release waits in the WordPress.org cooldown, up to 24 hours,
+  before it reaches the update API. See `CLAUDE.md`.
 - Keep `.wordpress-org/` in step with `readme.txt`. The six screenshots,
   both banners and both icons are in place; if a screenshot is replaced or
   added, update the matching `== Screenshots ==` caption in the same commit.

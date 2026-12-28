@@ -8,6 +8,32 @@ page. This file follows the format described at https://keepachangelog.com.
 
 Nothing yet. See `ROADMAP.md` for what's planned.
 
+## [1.2.29]
+
+### Fixed
+- Setting a replacement admin bar logo now removes the WordPress logo on its
+  own. "Replace Logo" and "Remove the WordPress logo from the admin bar" were
+  independent checkboxes, so an agency user who uploaded a logo but missed the
+  second one shipped a client site with both logos side by side — not what a
+  field labelled "Replace Logo" promises. The new `uswl_hide_wp_logo` filter
+  restores the old behaviour for anyone who wants both.
+
+### Added
+- Preview Session length is configurable in General settings, 1 to 120
+  minutes, where it was previously fixed at 10. The `uswl_preview_duration`
+  filter overrides it. Messages that quoted "10 minutes" now quote the
+  configured value.
+
+### Changed
+- `ROADMAP.md` is excluded from the shipped plugin zip. It was added after
+  `.distignore` was written, so every release since 1.2.27 has bundled it into
+  the download.
+
+### Notes
+- Documented the WordPress.org release cooldown and automated security review
+  in `CLAUDE.md`. A release is held up to 24 hours before reaching the update
+  API, so a release that looks stuck for a few hours is expected.
+
 ## [1.2.28]
 
 ### Added

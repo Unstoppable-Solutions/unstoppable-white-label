@@ -84,6 +84,26 @@ $uswl_admin_ids  = $settings['general']['admin_ids'] ?? array();
 
 		<tr>
 			<th scope="row">
+				<label for="uswl-preview-duration"><?php esc_html_e( 'Preview Session', 'unstoppable-white-label' ); ?></label>
+			</th>
+			<td>
+				<input type="number"
+					   id="uswl-preview-duration"
+					   name="general[preview_duration]"
+					   value="<?php echo esc_attr( $settings['general']['preview_duration'] ?? 10 ); ?>"
+					   min="1"
+					   max="120"
+					   step="1"
+					   class="small-text">
+				<?php esc_html_e( 'minutes', 'unstoppable-white-label' ); ?>
+				<p class="description">
+					<?php esc_html_e( 'How long Preview Mode shows you the client view before switching back. Between 1 and 120 minutes.', 'unstoppable-white-label' ); ?>
+				</p>
+			</td>
+		</tr>
+
+		<tr>
+			<th scope="row">
 				<?php esc_html_e( 'Data Cleanup', 'unstoppable-white-label' ); ?>
 			</th>
 			<td>

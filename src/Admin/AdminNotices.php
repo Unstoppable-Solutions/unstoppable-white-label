@@ -336,16 +336,27 @@ class AdminNotices {
 			return;
 		}
 
+		$capabilities = \Unstoppable\WhiteLabel\Plugin::instance()->loader()->get_module( 'capabilities' );
+		$uswl_minutes = $capabilities ? $capabilities->get_preview_duration() : 10;
+
 		// Add a nonce for notice dismissal and preview mode.
 		wp_localize_script( 'jquery', 'uswlNotices', array(
 			'nonce'      => wp_create_nonce( 'uswl_admin_nonce' ),
-			'exitFailed' => __( 'Could not exit preview mode. Preview expires automatically after 10 minutes.', 'unstoppable-white-label' ),
+			'exitFailed' => sprintf(
+				/* translators: %d: preview session length in minutes. */
+				_n(
+					'Could not exit preview mode. Preview expires automatically after %d minute.',
+					'Could not exit preview mode. Preview expires automatically after %d minutes.',
+					$uswl_minutes,
+					'unstoppable-white-label'
+				),
+				$uswl_minutes
+			),
 		) );
 
 		// Preview bar styles + exit handler must load on EVERY admin page, not
 		// just the plugin settings page — the bar renders site-wide, but
 		// uswl-admin.js is only enqueued on the settings screen.
-		$capabilities = \Unstoppable\WhiteLabel\Plugin::instance()->loader()->get_module( 'capabilities' );
 
 		if ( $capabilities && $capabilities->is_preview_mode() ) {
 			wp_register_style( 'uswl-preview-bar', false, array(), USWL_VERSION );

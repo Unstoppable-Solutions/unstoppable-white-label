@@ -145,7 +145,8 @@ class Capabilities {
 
 		$preview_until = get_user_meta( $user_id, 'uswl_preview_mode', true );
 		
-		// Check if preview mode is active and not expired (10 minute limit).
+		// Active until the stored expiry, which was set from the configured
+		// preview duration when the session was started.
 		if ( $preview_until && time() < (int) $preview_until ) {
 			return true;
 		}
@@ -169,9 +170,37 @@ class Capabilities {
 			return false;
 		}
 
-		// Set preview mode for 10 minutes.
-		$expires = time() + ( 10 * MINUTE_IN_SECONDS );
+		$expires = time() + ( $this->get_preview_duration() * MINUTE_IN_SECONDS );
 		return update_user_meta( $user_id, 'uswl_preview_mode', $expires );
+	}
+
+	/**
+	 * Get the preview session length, in minutes.
+	 *
+	 * Clamped to 1-120 so a bad stored value cannot produce a session that
+	 * expires instantly or effectively never ends.
+	 *
+	 * @since 1.2.29
+	 *
+	 * @return int Minutes.
+	 */
+	public function get_preview_duration() {
+		$minutes = (int) $this->settings->get( 'general.preview_duration', 10 );
+
+		if ( $minutes < 1 ) {
+			$minutes = 1;
+		} elseif ( $minutes > 120 ) {
+			$minutes = 120;
+		}
+
+		/**
+		 * Filters the preview session length in minutes.
+		 *
+		 * @since 1.2.29
+		 *
+		 * @param int $minutes Session length, already clamped to 1-120.
+		 */
+		return (int) apply_filters( 'uswl_preview_duration', $minutes );
 	}
 
 	/**
